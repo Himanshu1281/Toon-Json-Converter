@@ -1,0 +1,48 @@
+.fullScreen {
+    height: 100vh;
+    background-color: #000;
+    overflow: hidden;
+    position: relative;
+}
+
+.boxCover {
+    white-space: nowrap; /* Replaced text-wrap: nowrap which is less standard */
+    position: relative;
+    line-height: 0; /* Crucial for removing vertical gaps between inline-block elements */
+}
+
+.fullScreen::before {
+    height: 200px;
+    left: 0;
+    right: 0;
+    position: absolute;
+    background-image: linear-gradient(#000, #009100, #000);
+    content: "";
+    z-index: 0;
+    animation: moveDown 5s infinite forwards ease-in-out;
+    pointer-events: none; /* Ensure it doesn't block clicks */
+}
+
+@keyframes moveDown {
+    0% {
+        top: calc(0% - 200px);
+    }
+
+    100% {
+        top: calc(100%);
+    }
+}
+
+.boxColor {
+    display: inline-block;
+    transition: background-color 0.5s, box-shadow 0.5s;
+}
+
+/* Content Overlay Positioning */
+.loginContainer {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100; /* Ensure it's above the grid */
+}
